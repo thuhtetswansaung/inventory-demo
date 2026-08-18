@@ -1,0 +1,33 @@
+import { Outlet } from "react-router-dom";
+import { Bounce, ToastContainer } from "react-toastify";
+import Header from "./Header";
+
+function Main() {
+  return (
+    <section className="min-h-screen flex flex-col relative bg-[#f4faff]">
+      
+      <ToastContainer
+        position="top-center"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+        transition={Bounce}
+      />
+
+      <Header />
+
+      <div className="flex-1">
+        <Outlet />
+      </div>
+
+    </section>
+  );
+}
+
+export default Main;

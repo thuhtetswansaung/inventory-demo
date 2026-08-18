@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ProductCategory {
+  IT
+  OFFICE_SUPPLY
+  FURNITURE
+}
+
+enum TransactionType {
+  IN
+  OUT
+}
+
+model Product {
+  id            String          @id @default(uuid())
+  productName String          @unique
+  category    ProductCategory
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  stockProducts Stock_Product[]
+}
+
+model Stock_Product {
+  id            String          @id @default(uuid())
+  productId String
+  SKU       String   @unique
+  price     Int
+  quantity  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  product      Product        @relation(fields: [productId], references: [id])
+  transactions Transactions[]
+}
+
+model Transactions {
+  id            String          @id @default(uuid())
+  st_productId String
+  type         TransactionType
+  quantity     Int
+  reason       String?         @db.VarChar(50)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  stockProduct Stock_Product @relation(fields: [st_productId], references: [id])
+}
